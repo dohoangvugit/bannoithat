@@ -1,0 +1,55 @@
+require('dotenv').config();
+
+const express = require('express');
+const path = require('path');
+const { engine } = require('express-handlebars');
+const session = require('express-session');
+
+require('./config/supabase'); // Initialize Supabase
+const route = require('./routes');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+app.use(
+    session({
+        secret: 'hoangvu',
+        resave: false,
+        saveUninitialized: false,
+    }),
+);
+app.use((req, res, next) => {
+    res.locals.user = req.session.user || null;
+    next();
+});
+
+// handlebars
+app.engine(
+    '.hbs',
+    engine({
+        extname: '.hbs',
+        layoutsDir: path.join(__dirname, 'views/layouts'),
+        partialsDir: path.join(__dirname, 'views/partials'),
+        defaultLayout: 'main',
+
+        helpers: {
+            json: (x) => JSON.stringify(x),
+            eq: (a, b) => a === b,
+            formatPrice: (v) => v.toLocaleString(),
+            multiply: (a, b) => a * b,
+        },
+    }),
+);
+
+app.set('view engine', '.hbs');
+app.set('views', path.join(__dirname, 'views'));
+
+route(app);
+
+app.listen(PORT, () => {
+    console.log(`🚀 Server running at http://localhost:${PORT}`);
+});

@@ -1,0 +1,32 @@
+{
+  "name": "hocmoingay",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon --exec \"node --dns-result-order=ipv4first\" src/app.js",
+    "sass": "sass -w src/scss/app.scss src/public/css/app.css",
+    "format": "prettier --single-quote all --tab-width 4 --write 'src/**/*.{js,scss,json,hbs}'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "nodemon": "^3.1.11",
+    "prettier": "^3.7.4",
+    "sass": "^1.97.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.95.3",
+    "axios": "^1.13.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-handlebars": "^8.0.1",
+    "express-session": "^1.19.0",
+    "hbs": "^4.2.0",
+    "multer": "^2.0.2"
+  }
+}
